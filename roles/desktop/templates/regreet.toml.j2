@@ -1,0 +1,21 @@
+# {{ ansible_managed }}
+# roles/desktop/templates/regreet.toml.j2
+#
+# No [background] section on purpose: regreet then shows the plain dark
+# GTK window background. Add a path = "..." under [background] (readable
+# by the greeter user, e.g. /usr/share/backgrounds/) once there is a
+# wallpaper.
+
+[GTK]
+# GTK4 ships Adwaita built in; the dark variant is selected with this flag
+# (the separate "Adwaita-dark" theme name only exists for GTK3).
+application_prefer_dark_theme = true
+theme_name = "Adwaita"
+font_name = "{{ desktop_regreet_font }}"
+
+[appearance]
+greeting_msg = "{{ desktop_regreet_greeting }}"
+
+[commands]
+reboot = ["systemctl", "reboot"]
+poweroff = ["systemctl", "poweroff"]

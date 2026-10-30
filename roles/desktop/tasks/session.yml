@@ -20,6 +20,15 @@
     group: root
     mode: "0644"
 
+- name: Deploy regreet config
+  ansible.builtin.template:
+    src: regreet.toml.j2
+    dest: /etc/greetd/regreet.toml
+    owner: root
+    group: root
+    mode: "0644"
+  notify: Restart greetd
+
 - name: Enable greetd service
   ansible.builtin.systemd:
     name: greetd
