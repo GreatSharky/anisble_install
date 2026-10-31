@@ -1,5 +1,9 @@
 admin_user: aaro
 admin_home: "/home/{{ admin_user }}"
 
+# Dotfiles source shared by every role that links dotfiles via dotfiler.
+dotfiles_repo: git@github.com:GreatSharky/dotfiles.git
+dotfile_branch: main
+
 # Shared clone location so every role's dotfiler run reuses one checkout.
 dotfiles_clone_path: "{{ admin_home }}/Projects/dotfiles"
