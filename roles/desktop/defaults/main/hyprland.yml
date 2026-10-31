@@ -27,6 +27,8 @@ desktop_hypr_packages:
   - udiskie
   - waybar
   - brightnessctl
+  - alsa-utils
+  - quickshell
 
 desktop_fonts:
   - noto-fonts
