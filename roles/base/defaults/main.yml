@@ -19,6 +19,8 @@ base_packages:
   - snapper
   - snap-pac
   - btrfs-progs
+  - which
+  - tmux
 
 # Username to grant sudo/wheel access. Override in host_vars per machine.
 base_admin_user: "{{ admin_user }}"
