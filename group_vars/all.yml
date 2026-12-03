@@ -7,3 +7,8 @@ dotfile_branch: main
 
 # Shared clone location so every role's dotfiler run reuses one checkout.
 dotfiles_clone_path: "{{ admin_home }}/Projects/dotfiles"
+
+# neovim config
+neovim_config: git@github.com:GreatSharky/mynvim.git
+neovim_branch: main
+neovim_clone_path: "{{ admin_home }}/Projects/mynvim"
