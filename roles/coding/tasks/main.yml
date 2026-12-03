@@ -2,3 +2,20 @@
 - name: Install neovim
   ansible.builtin.import_tasks: nvim.yml
 
+- name: Install coding packages
+  community.general.pacman:
+    name: "{{coding_packages}}"
+    state: present
+
+- name: Enable and start docker service
+  ansible.builtin.systemd_service:
+    name: docker.service
+    enabled: true
+    state: started
+
+- name: Add admin user to the docker group
+  ansible.builtin.user:
+    name: "{{ admin_user }}"
+    groups: docker
+    append: true
+

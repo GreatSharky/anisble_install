@@ -5,3 +5,7 @@
     name: "{{coding_nvim_packages}}"
     state: present
 
+- name: Link nvim config
+  ansible.builtin.include_role:
+    name: dotfiler
+  vars: "{{ neovim_repo }}"
