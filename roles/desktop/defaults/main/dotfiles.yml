@@ -12,6 +12,7 @@ desktop_dotfile_repos:
     configs:
       - hypr
       - waybar
+      - quickshell
       # greetd's sh-style login shell reads ~/.profile, not ~/.bash_profile
       # (linked by the base role); profile hands over to it.
       - name: bash

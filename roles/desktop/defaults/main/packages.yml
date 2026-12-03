@@ -5,7 +5,7 @@ desktop_user_packages:
   - spotify-launcher
   - telegram-desktop
   - obsidian
-  - chromium
+  - firefox
   - nautilus
 
 desktop_packages: "{{ desktop_hyprland_packages + desktop_user_packages }}"

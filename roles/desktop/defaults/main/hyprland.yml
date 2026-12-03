@@ -2,33 +2,39 @@
 desktop_hyprland_packages: "{{ desktop_hypr_packages + desktop_fonts + desktop_greetd_packages }}"
 
 desktop_hypr_packages:
+  # Hyprland
   - hyprland
   - polkit
   - hyprpolkitagent
-  - dunst
-  - pipewire
-  - pipewire-pulse
-  - pipewire-alsa
-  - wireplumber
   - hyprpaper
   - hypridle
   - hyprlock
   - hyprshutdown
   - hyprcursor
   - hyprutils
+  - hyprlauncher
+  # Quickshell
+  - quickshell
   - qt5-wayland
   - qt6-wayland
+  # Audio
+  - pipewire
+  - pipewire-pulse
+  - pipewire-alsa
+  - alsa-utils
+  - bluez-utils
+  - wireplumber
+  # Clipboard
   - xdg-desktop-portal-hyprland
   - wl-clipboard
   - slurp
   - swappy
-  - hyprlauncher
   - cliphist
+  - rofi
+  # Memory
   - udiskie
-  - waybar
+  # Brightness
   - brightnessctl
-  - alsa-utils
-  - quickshell
 
 desktop_fonts:
   - noto-fonts
