@@ -7,6 +7,9 @@
     name: "{{coding_packages}}"
     state: present
 
+- name: Set up the rust toolchain
+  ansible.builtin.import_tasks: rust.yml
+
 - name: Enable and start docker service
   ansible.builtin.systemd_service:
     name: docker.service

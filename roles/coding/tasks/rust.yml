@@ -1,0 +1,32 @@
+---
+
+- name: Check for a default rust toolchain
+  ansible.builtin.command:
+    cmd: rustup default
+  become_user: "{{ admin_user }}"
+  register: rustup_default
+  changed_when: false
+  failed_when: false
+  check_mode: false
+
+- name: Set the default rust toolchain
+  ansible.builtin.command:
+    cmd: "rustup default {{ rust_toolchain }}"
+  become_user: "{{ admin_user }}"
+  when: not rustup_default.stdout.startswith(rust_toolchain)
+  changed_when: true
+
+- name: List installed rust components
+  ansible.builtin.command:
+    cmd: rustup component list --installed
+  become_user: "{{ admin_user }}"
+  register: rustup_installed
+  changed_when: false
+
+- name: Add rust components
+  ansible.builtin.command:
+    cmd: "rustup component add {{ item }}"
+  become_user: "{{ admin_user }}"
+  loop: "{{ rust_components }}"
+  when: item not in rustup_installed.stdout_lines
+  changed_when: true

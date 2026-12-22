@@ -1,6 +1,6 @@
 ---
 
-coding_packages: "{{ devtools }}"
+coding_packages: "{{ devtools + rusttools }}"
 
 devtools:
   - docker
@@ -8,4 +8,23 @@ devtools:
   - docker-buildx
   - uv
 
+# rustup provides rustc, cargo, rustfmt and clippy. It conflicts with the
+# pacman "rust" package. LSPs, DAPs and linters are installed by neovim.
+rusttools:
+  - rustup
+  - base-devel     # linker, make, pkgconf
+  - clang          # crates using bindgen
+  - cmake          # crates building C/C++ libraries
+  - bacon          # rerun check/test/clippy on file changes
+  - cargo-nextest  # faster test runner
+  - cargo-llvm-cov # test coverage
+  - cargo-expand   # show macro expansions
+  - cargo-edit     # cargo upgrade
+  - cargo-machete  # find unused dependencies
+  - cargo-audit    # check dependencies for vulnerabilities
+  - cargo-deny     # check licenses, bans and advisories
 
+rust_toolchain: stable
+# Added on top of rustup's default profile. rust-analyzer needs rust-src.
+rust_components:
+  - rust-src

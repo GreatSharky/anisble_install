@@ -8,4 +8,13 @@
 - name: Link nvim config
   ansible.builtin.include_role:
     name: dotfiler
-  vars: "{{ neovim_repo }}"
+  vars:
+    dotfiler_repos:
+      - repo: "{{ neovim_repo }}"
+        version: "{{ neovim_branch }}"
+        clone_path: "{{ neovim_clone_path }}"
+        configs:
+          - name: .
+            links:
+              - src: .
+                dest: "{{ admin_home }}/.config/nvim"
